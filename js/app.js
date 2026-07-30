@@ -68,8 +68,8 @@ if(DEMO){
               ["A4",2,d0-6],["A6",0,d0-4],["A8",4,d0-2],["A10",1,d0-1]];
   ANSWERS = seed.map(function(s){
     var card = CARDS.find(function(c){ return c.id===s[0]; });
-    return [s[0], s[1], card.opts[s[1]].lens, s[2]];
-  });
+    return card ? [s[0], s[1], card.opts[s[1]].lens, s[2]] : null;
+  }).filter(function(a){ return a; });
 }
 
 var run = null;                     // {queue, i, deck, opened:{}, t0}
@@ -159,7 +159,7 @@ function deckBtn(k){
 
 function start(deck){
   /* "all" must never leak locked-deck cards — the lock is the monetization fake-door */
-  var pool = deck==="all" ? CARDS.filter(c => !DECKS[c.deck].locked)
+  var pool = deck==="all" ? CARDS.filter(c => DECKS[c.deck] && !DECKS[c.deck].locked)
                           : CARDS.filter(c => c.deck===deck);
   for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
   run = {queue:pool,i:0,deck:deck,opened:{},t0:0,answered:0,skipped:0};
