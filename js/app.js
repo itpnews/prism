@@ -125,9 +125,9 @@ function screenHome(){
     '<div class="row" style="margin-top:4px">'+
       '<button class="ghost" id="howto">'+U("howto")+'</button>'+
       (TEL.runs>0?'<button class="ghost" id="stats">'+
-        (LANG==="ru"?"телеметрия · ":"telemetry · ")+TEL.runs+'</button>':'')+
+        (LANG==="ru"?"моя статистика · ":"my stats · ")+TEL.runs+'</button>':'')+
     '</div>'+
-    '<div class="foot">'+U("honesty")+'<br><br>PROTO-0003 · CONCEPT-0001 · vision demo — all eight decks are open, no purchase required</div>';
+    '<div class="foot">'+U("honesty")+'<br><br>'+U("copyright")+'</div>';
   document.getElementById("lang").onclick = () => {
     LANG = LANG==="ru"?"en":"ru"; LS.set("prism.lang",LANG); screenHome();
   };
@@ -164,6 +164,7 @@ function start(deck){
   for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
   run = {queue:pool,i:0,deck:deck,opened:{},t0:0,answered:0,skipped:0};
   TEL.runs++; TEL.decks[deck] = (TEL.decks[deck]||0)+1; save(TKEY,TEL);
+  if(typeof gtag==="function") gtag("event","deck_start",{deck_id:deck});
   screenCard();
 }
 
@@ -238,6 +239,7 @@ function answer(c, k){
   var correct = c.type==="fact" && !!c.opts[k].ok;
   if(correct) tp.correct++;
   save(TKEY,TEL);
+  if(typeof gtag==="function") gtag("event","card_answer",{card_type:c.type,deck_id:c.deck});
 
   /* mark options */
   [].forEach.call(app.querySelectorAll(".opt"), (b,idx) => {
@@ -560,34 +562,14 @@ function screenEnd(fromHome){
     stat(U("mIntro"), TEL.intro.done? (LANG==="ru"?"пройден":"completed")
         : TEL.intro.skipped? (LANG==="ru"?"пропущен":"skipped")
         : (LANG==="ru"?"не показан":"not shown"))+
-    '<button class="next" id="sendstats" style="margin-top:16px">'+U("send")+'</button>'+
-    '<div class="dist" style="margin-top:7px;text-align:center">'+U("sendHint")+'</div>'+
-    '<div class="h2">'+U("raw")+'</div>'+
-    /* ANSWERS is deliberately absent: it is a per-card record of which moral and
-       philosophical positions this person held and when. Aggregates leave; the
-       history stays on the device. Do not add it here. */
-    '<pre id="raw">'+JSON.stringify({runs:TEL.runs,decks:TEL.decks,intro:TEL.intro,fact:f,mirror:m,
-      medianSec:med,profile:prof,compass:COMPASS.length,
-      monetizeViews:TEL.monetizeViews,buyIntent:TEL.buyIntent},null,1)+'</pre>'+
-    '<div class="row" style="margin-top:10px">'+
-      '<button class="ghost" id="cp">'+U("copy")+'</button>'+
+    '<div class="row" style="margin-top:16px">'+
       '<button class="ghost" id="rs">'+U("reset")+'</button></div>'+
     '<div class="dist" style="margin-top:6px">'+U("resetNote")+'</div>'+
     '<button class="next" id="again" style="margin-top:14px">'+U("again")+'</button>'+
-    '<div class="foot">'+U("honesty")+'</div>';
+    '<div class="foot">'+U("honesty")+'<br><br>'+U("copyright")+'</div>';
 
   document.getElementById("home").onclick = screenHome;
   document.getElementById("again").onclick = screenHome;
-  document.getElementById("cp").onclick = () => {
-    copy(document.getElementById("raw").textContent);
-    document.getElementById("cp").textContent = U("copied");
-  };
-  document.getElementById("sendstats").onclick = () => {
-    var txt = "PRISM run · "+new Date().toISOString().slice(0,16).replace("T"," ")+" UTC\n"+
-              document.getElementById("raw").textContent;
-    if(navigator.share) navigator.share({text:txt}).catch(()=>{});
-    else { copy(txt); document.getElementById("sendstats").textContent = U("copied"); }
-  };
   document.getElementById("rs").onclick = () => {
     /* "prism.seen.v1" is cleared too: the next tester must meet the app the way a new user does */
     [TKEY,DKEY,CKEY,DEPTHKEY,SNAPKEY,ANSKEY,"prism.profile.v2","prism.seen.v1"].forEach(k=>LS.del(k));

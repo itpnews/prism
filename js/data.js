@@ -29,8 +29,8 @@ var STATUS = {
 var UI = {
   tagline:{ru:"Не читать — отвечать. Один вопрос, много граней.",
            en:"Don't read — answer. One question, many facets."},
-  how:{ru:"120 карточек в восьми колодах. У части есть правильный ответ, у части — нет. Глубина открывается, только если сам потянешь.",
-       en:"120 cards across eight decks. Some have a right answer, some don't. Depth opens only if you pull it."},
+  how:{ru:"Каждая карточка — вопрос. Иногда есть один точный ответ. Иногда — нет.",
+       en:"Every card is a question. Sometimes there's one exact answer. Sometimes there isn't."},
   i1:{ru:"Здесь не читают. Здесь отвечают.",en:"You don't read here. You answer."},
   i1s:{ru:"Каждая карточка — вопрос с вариантами. Пятнадцать секунд, один палец. Ты отвечаешь — и уже узнал что-то про тему или про себя.",
        en:"Every card is a question with options. Fifteen seconds, one thumb. You answer — and you have already learned something about the subject, or about yourself."},
@@ -126,17 +126,12 @@ var UI = {
   snapNow:{ru:"Сейчас",en:"Now"},
   nudge1:{ru:"Заглянул в «Почему» — источник ещё ближе.",
           en:"You opened «Why» — the source is one tap further."},
-  send:{ru:"ОТПРАВИТЬ СТАТИСТИКУ АВТОРУ",en:"SEND STATS TO THE AUTHOR"},
-  sendHint:{ru:"одно сообщение — выбери чат с тем, кто дал тебе ссылку; без нажатия ничего никуда не уходит",
-            en:"one message — pick the chat with whoever sent you the link; nothing is sent unless you tap"},
   again:{ru:"ЕЩЁ РАЗ",en:"PLAY AGAIN"},
   home:{ru:"к колодам",en:"decks"},
-  raw:{ru:"СЫРАЯ ТЕЛЕМЕТРИЯ — скопируй в отчёт прототипа",
-       en:"RAW TELEMETRY — copy into the prototype report"},
-  copy:{ru:"скопировать JSON",en:"copy JSON"},
   reset:{ru:"сбросить всё",en:"reset all"},
-  honesty:{ru:"Прототип. Карточки-ФАКТЫ несут статус воспроизводимости — там, где наука спорит, здесь так и написано. Карточки-ЗЕРКАЛА не оценивают тебя и не ставят диагноз: семь голосов — шесть традиций и одна наука — показывают, как по-разному можно ответить на тот же вопрос. Семь голосов — не карта мировой мудрости.",
-           en:"Prototype. FACT cards carry a replication status — where the science is contested, it says so. MIRROR cards do not score or diagnose you: seven voices — six traditions and one science — show how differently the same question can be answered. Seven voices are not a map of the world's wisdom."}
+  honesty:{ru:"Ответы честные — у карточек не всегда есть один верный вариант.",
+           en:"The answers are honest — cards don't always have one right option."},
+  copyright:{ru:"© 2026 itpnews",en:"© 2026 itpnews"}
 };
 
 /* ---------- decks ---------- */
