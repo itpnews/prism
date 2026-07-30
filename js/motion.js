@@ -23,12 +23,12 @@ var MOTION = (function(){
   }
 
   function springPress(el){
-    if(!el) return;
+    if(!el || reduced()) return;
     el.style.transition = "transform "+DUR_FAST+"ms "+EASE_SPRING;
     el.style.transform = "scale(.99)";
   }
   function releasePress(el){
-    if(!el) return;
+    if(!el || reduced()) return;
     el.style.transform = "scale(1)";
   }
 
