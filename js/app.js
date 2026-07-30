@@ -243,6 +243,7 @@ function answer(c, k){
   if(typeof gtag==="function") gtag("event","card_answer",{card_type:c.type,deck_id:c.deck});
 
   /* mark options */
+  var pickedBtn = null;
   [].forEach.call(app.querySelectorAll(".opt"), (b,idx) => {
     b.disabled = true;
     if(c.type==="fact"){
@@ -252,8 +253,15 @@ function answer(c, k){
     }else{
       b.className = idx===k ? "opt pick" : "opt no";
     }
+    if(idx===k) pickedBtn = b;
   });
   var hint = app.querySelector(".skiphint"); if(hint) hint.remove();
+
+  if(pickedBtn){
+    MOTION.springPress(pickedBtn);
+    setTimeout(function(){ MOTION.releasePress(pickedBtn); }, MOTION.DUR_FAST);
+    MOTION.sweepHighlight(pickedBtn);
+  }
 
   /* reveal */
   var rev = document.createElement("div");
