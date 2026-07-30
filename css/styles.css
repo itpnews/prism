@@ -101,9 +101,9 @@
   .q{font-family:var(--q-font);font-size:22.5px;line-height:1.32;font-weight:600;margin-bottom:17px;letter-spacing:.2px;
     text-wrap:balance}
   .opts{display:flex;flex-direction:column;gap:9px}
-  .opt{text-align:left;background:var(--opt-bg);border:1px solid var(--line);color:var(--ink);
+  .opt{position:relative;overflow:hidden;text-align:left;background:var(--opt-bg);border:1px solid var(--line);color:var(--ink);
     border-radius:13px;padding:13px 15px;font-size:16px;line-height:1.38;font-family:inherit;
-    cursor:pointer;transition:.13s}
+    cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
   .opt:active{transform:scale(.99)}
   .opt.pick{border-color:var(--gold);background:#ffb86b14}
   .opt.ok{border-color:var(--mint);background:#8ef0c014}
