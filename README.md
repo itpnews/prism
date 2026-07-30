@@ -31,3 +31,7 @@ img/             app icon
 ## Status
 
 Prototype. Built and iterated in collaboration with Claude (Anthropic). Content sourcing and citation notes live in the project's internal build log, not in this repo.
+
+## License
+
+Copyright (c) 2026 itpnews. All rights reserved — see [LICENSE](LICENSE). Source is visible for review; no permission is granted to use, copy, or redistribute it.
