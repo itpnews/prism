@@ -1,8 +1,4 @@
-/* PRISM data — lens taxonomy, evidence-status labels, UI copy, deck metadata,
-   and the 120-card dataset. Content/config only, no application logic — this
-   is the file a copy editor or translator would touch, not js/app.js. Loaded
-   before app.js (index.html <script> order); everything here is a plain var,
-   visible to app.js as a global, same as when this was one inline <script>. */
+/* PRISM content and config. Loaded before app.js. */
 
 var LENS = {
   stoic:      {ru:"Стоики",            en:"Stoics"},

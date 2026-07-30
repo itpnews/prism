@@ -2,13 +2,7 @@
 
 Live: https://itpnews.github.io/prism/
 
-A card-based reflection app at the intersection of three things that don't usually meet:
-
-- **Format** — swipe-style microlearning cards (the Duolingo/Headway mechanic), applied to questions that don't have a single right answer instead of facts to memorize.
-- **Content** — comparative philosophy and religion (Stoicism, Buddhism, Confucianism, Existentialism, Ubuntu, Sufism) plus psychology, held to an academic citation bar: every FACT card carries an honest evidence-status label (robustly replicated / real but smaller than sold / contested), every MIRROR card's voice traces to a primary source.
-- **Memory** — unlike a one-time personality quiz, MIRROR-card answers accumulate on-device over time: a drift portrait surfaces when you've genuinely changed your mind, and a differing voice is raised and framed as disagreement with your specific choice rather than left in a flat list.
-
-120 cards across 8 decks. No account system, no server — everything (theme, language, answer history) lives in `localStorage` on your device; a "reset" button clears it all, including the answer history.
+A card-based app built around questions drawn from philosophy, psychology, and comparative traditions. No accounts, no server — everything stays on your device.
 
 ## Running it locally
 
@@ -22,15 +16,15 @@ python3 -m http.server 8000
 
 ```
 index.html       markup shell
-css/styles.css   all styling (light theme default, dark via a toggle)
-js/data.js       card content, UI copy, lens/deck metadata — no logic
-js/app.js        rendering, state, event handling
+css/styles.css   styling
+js/data.js       content
+js/app.js        application logic
 img/             app icon
 ```
 
 ## Status
 
-Prototype. Built and iterated in collaboration with Claude (Anthropic). Content sourcing and citation notes live in the project's internal build log, not in this repo.
+Prototype. Built and iterated in collaboration with Claude (Anthropic).
 
 ## License
 

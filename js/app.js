@@ -1,5 +1,4 @@
-/* PRISM application logic — storage, state, rendering, event handling, drift
-   and voices-argue mechanics. Depends on js/data.js loading first. */
+/* PRISM application logic. Depends on js/data.js loading first. */
 
 var LS = {
   get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
