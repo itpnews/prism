@@ -200,6 +200,7 @@ function screenCard(){
   swipeToSkip(document.getElementById("card"), () => {
     TEL.byType[c.type].skip++; run.skipped++; save(TKEY,TEL); run.i++; screenCard();
   });
+  MOTION.enterCard(document.getElementById("card"));
 }
 
 /* horizontal drag = skip; vertical stays free for scrolling */
