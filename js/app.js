@@ -167,6 +167,17 @@ function start(deck){
   screenCard();
 }
 
+/* Fisher-Yates over option indices — so the correct answer isn't always in
+   the same visual slot, while c.opts stays untouched and every index-based
+   lookup (telemetry, lens comparisons, DIST) keeps working unchanged. */
+function shuffledIdx(n){
+  var order = []; for(var i=0;i<n;i++) order.push(i);
+  for(var i=order.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = order[i]; order[i]=order[j]; order[j]=t;
+  }
+  return order;
+}
 function screenCard(){
   if(run.i >= run.queue.length) return screenEnd();
   var c = run.queue[run.i];
@@ -188,7 +199,7 @@ function screenCard(){
       '<span class="chip">'+(c.type==="fact"?U("fact"):U("mirror"))+'</span>'+
       '<div class="q">'+T(c.q)+'</div>'+
       '<div class="opts" id="opts">'+
-        c.opts.map((o,k) => '<button class="opt" data-k="'+k+'">'+T(o)+'</button>').join("")+
+        shuffledIdx(c.opts.length).map(k => '<button class="opt" data-k="'+k+'">'+T(c.opts[k])+'</button>').join("")+
       '</div>'+
       '<div class="skiphint">'+U("skip")+'</div>'+
     '</div></div>';
@@ -254,9 +265,11 @@ function answer(c, k){
   save(TKEY,TEL);
   if(typeof gtag==="function") gtag("event","card_answer",{card_type:c.type,deck_id:c.deck});
 
-  /* mark options */
+  /* mark options — keyed by data-k (the option's real index into c.opts),
+     not DOM position, since screenCard() shuffles the display order. */
   var pickedBtn = null;
-  [].forEach.call(app.querySelectorAll(".opt"), (b,idx) => {
+  [].forEach.call(app.querySelectorAll(".opt"), (b) => {
+    var idx = parseInt(b.dataset.k,10);
     b.disabled = true;
     if(c.type==="fact"){
       if(c.opts[idx].ok) b.className="opt ok";
