@@ -263,15 +263,18 @@ function answer(c, k){
     MOTION.sweepHighlight(pickedBtn);
   }
 
-  /* reveal */
+  /* reveal — content is built synchronously (unchanged), but appended and
+     shown after a short "thinking" sequence rather than immediately. */
   var rev = document.createElement("div");
   rev.className="rev";
-  var head, body="";
+  var head, body="", verdictColor;
   if(c.type==="fact"){
-    head = '<div class="verdict" style="color:'+(correct?"var(--mint)":"var(--gold)")+'">'+
+    verdictColor = correct?"var(--mint)":"var(--gold)";
+    head = '<div class="verdict" style="color:'+verdictColor+'">'+
            (correct?U("right"):U("wrong"))+'</div>';
     body = '<div class="ins">'+T(c.ins)+'</div>';
   }else{
+    verdictColor = "var(--mirror)";
     var lensKey = c.opts[k].lens;
     /* Drift must be read BEFORE the new answer lands in the log, or it compares
        this answer against itself. */
@@ -295,9 +298,20 @@ function answer(c, k){
       '<button class="ghost" id="savec">'+(COMPASS.indexOf(c.id)>=0?U("saved"):U("save"))+'</button>'+
     '</div>'+
     '<button class="next" id="next">'+U("next")+'</button>';
-  document.getElementById("card").appendChild(rev);
-  wireReveal(c);
-  rev.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+  var cardEl = document.getElementById("card");
+  var rm = MOTION.reduced();
+  var pause = rm ? 0 : 150, sweepWait = rm ? 0 : 350;
+  setTimeout(function(){
+    MOTION.sweepHighlight(cardEl, {big:true});
+    MOTION.pulseVerdict(cardEl, verdictColor);
+    setTimeout(function(){
+      cardEl.appendChild(rev);
+      MOTION.revealBlock(rev);
+      wireReveal(c);
+      rev.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }, sweepWait);
+  }, pause);
 }
 
 /* ---------------- voices argue (was: a flat list of all five paragraphs) ----------
