@@ -203,32 +203,45 @@ function screenCard(){
   MOTION.enterCard(document.getElementById("card"));
 }
 
-/* horizontal drag = skip; vertical stays free for scrolling */
+/* horizontal drag = skip; vertical stays free for scrolling.
+   Rotation blends drag distance (small baseline, ~0.8deg/dx=70px) with
+   release velocity (a fast flick rotates more than a slow drag of the same
+   distance); a small rotateY riding on the .stack's perspective gives the
+   drag a subtle paper-lift depth cue. */
+var SWIPE_MAX_ROT = 12;
 function swipeToSkip(el, onSkip){
-  var x0=0,y0=0,dx=0,drag=false,lock=null;
+  var x0=0,y0=0,dx=0,drag=false,lock=null,vx=0,lastT=0,lastDx=0;
   el.addEventListener("pointerdown", e => {
     if(e.target.closest("button")) return;
-    drag=true;lock=null;x0=e.clientX;y0=e.clientY;el.setPointerCapture(e.pointerId);
+    drag=true;lock=null;x0=e.clientX;y0=e.clientY;vx=0;lastT=Date.now();lastDx=0;
+    el.setPointerCapture(e.pointerId);
   });
   el.addEventListener("pointermove", e => {
     if(!drag) return;
     dx=e.clientX-x0; var dy=e.clientY-y0;
     if(lock===null && (Math.abs(dx)>8||Math.abs(dy)>8)) lock = Math.abs(dx)>Math.abs(dy)?"x":"y";
     if(lock!=="x") return;
-    el.style.transform="translateX("+dx+"px) rotate("+(dx/28)+"deg)";
+    var now = Date.now(), dt = Math.max(now-lastT,1);
+    vx = (dx-lastDx)/dt; lastT = now; lastDx = dx;
+    var rot = Math.max(-SWIPE_MAX_ROT, Math.min(SWIPE_MAX_ROT, dx/90 + vx*3));
+    var tiltY = Math.max(-3, Math.min(3, vx*4));
+    el.style.transform="translateX("+dx+"px) rotate("+rot.toFixed(2)+"deg) rotateY("+tiltY.toFixed(2)+"deg)";
     el.style.opacity = String(1-Math.min(Math.abs(dx)/300,.55));
   });
   el.addEventListener("pointerup", () => {
     if(!drag) return; drag=false;
     if(lock==="x" && dx < -95){
-      el.style.transition="transform .18s,opacity .18s";
-      el.style.transform="translateX(-120%) rotate(-14deg)";el.style.opacity="0";
+      var flyRot = Math.max(-SWIPE_MAX_ROT-2, Math.min(SWIPE_MAX_ROT+2, dx/90 + vx*3)) - 3;
+      el.style.transition="transform var(--dur-medium) var(--ease-spring),opacity var(--dur-medium) var(--ease-spring)";
+      el.style.transform="translateX(-120%) rotate("+flyRot.toFixed(2)+"deg) rotateY(0deg)";
+      el.style.opacity="0";
       setTimeout(onSkip,150);
     }else{
-      el.style.transition="transform .2s,opacity .2s";el.style.transform="";el.style.opacity="1";
-      setTimeout(()=>{el.style.transition=""},210);
+      el.style.transition="transform var(--dur-fast) var(--ease-spring),opacity var(--dur-fast) var(--ease-spring)";
+      el.style.transform="";el.style.opacity="1";
+      setTimeout(()=>{el.style.transition=""},MOTION.DUR_FAST+10);
     }
-    dx=0;lock=null;
+    dx=0;lock=null;vx=0;
   });
 }
 
