@@ -144,9 +144,8 @@ function screenHome(){
   });
 }
 function deckBtn(k){
-  var n = CARDS.filter(c => c.deck===k).length;
   if(!DECKS[k].locked){
-    return '<button class="btn" data-deck="'+k+'"><div class="t">'+T(DECKS[k].title)+' · '+n+'</div>'+
+    return '<button class="btn" data-deck="'+k+'"><div class="t">'+T(DECKS[k].title)+'</div>'+
            '<div class="d">'+T(DECKS[k].desc)+'</div></button>';
   }
   var teaserCard = CARDS.find(c => c.deck===k);
