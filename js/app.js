@@ -301,7 +301,7 @@ function answer(c, k){
 
   var cardEl = document.getElementById("card");
   var rm = MOTION.reduced();
-  var pause = rm ? 0 : 150, sweepWait = rm ? 0 : 350;
+  var pause = rm ? 0 : 40, sweepWait = rm ? 0 : 120;
   setTimeout(function(){
     MOTION.sweepHighlight(cardEl, {big:true});
     MOTION.pulseVerdict(cardEl, verdictColor);
